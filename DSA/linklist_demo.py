@@ -21,7 +21,7 @@ class LinkList:
         while temp:
             print(temp.data)
             temp=temp.next    
-    def count(self):
+    def count(self): #counting positive nodes
         temp = self.head
         count = 0
         while temp:
@@ -97,4 +97,6 @@ list.delete_alternate()
 list.print()
 list.print()
 list.delete_node(-20)
+list.print()
+list.insert_at_position(10,10)
 list.print()
