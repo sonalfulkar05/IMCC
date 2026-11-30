@@ -50,34 +50,63 @@ class BankAccount:
 
 # Ensure that deposits and withdrawals are positive and that the withdrawal amount does not exceed the available balance.
 
-    def deposit(self,amt):
-        try:
-            if amt < 0 :
-                raise ValueError("cannot add negative amount")
-        except ValueError as e:
-            print(e)
-        else: 
-            self.__bal += amt
-    def withdraw(self,amt):
-        
-        try:
-            if amt > self.__bal:
-                raise ValueError("not enough balance!")
-        except ValueError as e:
-            print(e)
-        else:
-            self.__bal -= amt
+    
     def check_bal(self):
         print("balance:",self.__bal)
-b = BankAccount(101,"sonal","savings")
-b1 = BankAccount(102,"vansh","savings")
-b.display()
-b1.display()
-b.set_bal(2000)
-b1.set_bal(500)
-(print(b.get_bal()))
-b.deposit(300)
-print(b.get_bal())
-b.withdraw(100)
-print(b.get_bal())
-b.check_bal()
+        
+#         Q5. Static Method and Transaction Validation (4 Marks)
+# The bank wants a common validation method that can be used without creating a bank account object.
+
+# Implement a static method named validate_amount(amount) that:
+# - Returns True if the amount is greater than zero.
+# - Returns False if the amount is zero or negative.
+# - Can be called directly using the class name.
+# - Is used inside deposit and withdrawal methods to validate transactions.
+    @staticmethod
+    def validate_amount(amount):
+        if amount > 0:
+            return True
+        else:
+            return False
+
+    def deposit(self, amount):
+        if self.validate_amount(amount):
+            self.__bal += amount
+            print("Deposit successful")
+        else:
+            print("Invalid amount")
+
+    def withdraw(self, amount):
+        if self.validate_amount(amount):
+            if amount <= self.__bal:
+                self.__bal -= amount
+                print("Withdrawal successful")
+            else:
+                print("Insufficient balance")
+        else:
+            print("Invalid amount")
+# b = BankAccount(101,"sonal","savings")
+# b1 = BankAccount(102,"vansh","savings")
+# b.display()
+# b1.display()
+# b.set_bal(2000)
+# b1.set_bal(500)
+# (print(b.get_bal()))
+# b.deposit(300)
+# print(b.get_bal())
+# b.withdraw(100)
+# print(b.get_bal())
+# b.check_bal()
+b = BankAccount(101, "sonal", "savings")
+
+b.set_bal(10000)
+
+b.deposit(5000)
+b.withdraw(3000)
+b.deposit(-500)
+
+print("Final Balance:", b.get_bal())
+
+print(BankAccount.validate_amount(500))
+print(BankAccount.validate_amount(-500))
+print(BankAccount.validate_amount(0))
