@@ -40,7 +40,25 @@ class BankAccount:
             self.__bal = bal
     def get_bal(self):
         return self.__bal
-        
+# The bank wants to allow customers to perform deposits and withdrawals.
+
+# Implement the following methods in the BankAccount class:
+# Method	Functionality
+# deposit(amount)	Adds money to the balance
+# withdraw(amount)	Deducts money from the balance
+# check_balance()	Displays the current balance
+
+# Ensure that deposits and withdrawals are positive and that the withdrawal amount does not exceed the available balance.
+
+    def deposit(self,amt):
+        try:
+            if amt < 0 :
+                raise ValueError("cannot add negative amount")
+        except ValueError as e:
+            print(e)
+        else: 
+            self.__bal += amt
+    
 b = BankAccount(101,"sonal","savings")
 b1 = BankAccount(102,"vansh","savings")
 b.display()
