@@ -58,7 +58,17 @@ class BankAccount:
             print(e)
         else: 
             self.__bal += amt
-    
+    def withdraw(self,amt):
+        
+        try:
+            if amt > self.__bal:
+                raise ValueError("not enough balance!")
+        except ValueError as e:
+            print(e)
+        else:
+            self.__bal -= amt
+    def check_bal(self):
+        print("balance:",self.__bal)
 b = BankAccount(101,"sonal","savings")
 b1 = BankAccount(102,"vansh","savings")
 b.display()
@@ -66,4 +76,8 @@ b1.display()
 b.set_bal(2000)
 b1.set_bal(500)
 (print(b.get_bal()))
-
+b.deposit(300)
+print(b.get_bal())
+b.withdraw(100)
+print(b.get_bal())
+b.check_bal()
