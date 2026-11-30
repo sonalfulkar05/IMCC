@@ -12,6 +12,8 @@
 # - Accept book ID, title, author and price.
 # - Use a constructor to initialize the values.
 from book_utils import discount
+from datetime import datetime
+# import time
 class Book:
     total_books = 0
     def __init__(self,B_id,title,author):
@@ -20,12 +22,14 @@ class Book:
         self.author = author
         self.__price = 0
         Book.total_books += 1
+        self.date = datetime.now()
     def set_price(self,val):
         try:
             if val <= 0:
                 raise ValueError("Invalid price")
-            
-        except ValueError as e:
+            if type(val) != int:
+                raise TypeError("Price should be a number")
+        except (ValueError,TypeError) as e:
             print(e)
         
         else:
@@ -34,6 +38,7 @@ class Book:
         return self.__price
     def display(self):
         print(self.B_id,self.title,self.author)
+       
 # 2. Encapsulation
 # - Store the book price as a private variable.
 # - Create getter and setter methods.
@@ -98,5 +103,7 @@ b2 = Book(102, "Atomic Habits", "james")
 b3 = ReferenceBook(102, "Atomic Habits", "james","CS")
 print(Book.total_books)
 b3.display()
-b1.set_price(100)
+b1.set_price("")
 print("discounted amount ",discount(b1.get_price(),10))
+print(b1.date.strftime("%d-%m-%Y"))
+print(b1.date.strftime("%H:%M:%S"))
