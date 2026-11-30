@@ -68,7 +68,35 @@ class BankAccount:
             return True
         else:
             return False
+    # def deposit(self,amt):
+    #             try:
+    #             if amt < 0 :
+    #                 raise ValueError("cannot add negative amount")
+    #         except ValueError as e:
+    #             print(e)
+    #         else: 
+    #             self.__bal += amt
+    #     def withdraw(self,amt):
+            
+    #         try:
+    #             if amt > self.__bal:
+    #                 raise ValueError("not enough balance!")
+    #         except ValueError as e:
+    #             print(e)
+    #         else:
+    #             self.__bal -= amt
+#     Q6. Exception Handling (4 Marks)
+# The bank wants to handle invalid transactions without terminating the application unexpectedly.
 
+# Modify the withdrawal operation using exception handling.
+
+# The program should:
+# - Accept a withdrawal amount from the user.
+# - Handle non-numeric input using ValueError.
+# - Raise a ValueError if the amount is zero or negative.
+# - Raise an exception if the withdrawal amount exceeds the available balance.
+# - Use a finally block to display a transaction completion message.
+    
     def deposit(self, amount):
         if self.validate_amount(amount):
             self.__bal += amount
@@ -85,6 +113,16 @@ class BankAccount:
                 print("Insufficient balance")
         else:
             print("Invalid amount")
+            
+#     Q7. Module Usage and Class Method (4 Marks)
+# The bank wants to automatically generate account numbers, record account opening dates and maintain a common bank name.
+
+# Extend the BankAccount class to:
+# - Use the random module to generate a random six-digit account number.
+# - Use the datetime module to record the account opening date.
+# - Create a class variable named bank_name.
+# - Define a class method change_bank_name() to update the bank name for all accounts.
+    
 # b = BankAccount(101,"sonal","savings")
 # b1 = BankAccount(102,"vansh","savings")
 # b.display()
