@@ -1,5 +1,5 @@
 from datetime import datetime
-from grade import grades
+# from grade import grades
 import time
 import threading
 
@@ -27,12 +27,12 @@ class student:
     def set_admission_date(self, date):
         self.admission_date = datetime.strptime(date, "%d-%m-%Y")
 
-    def report_generation(self):
-        print("Student Report as Follows: ")
-        print(self.rollno, self.name, self.get_marks())
-        grades(self.get_marks())
-        time.sleep(4)
-        print("Good Luck!!")
+    # def report_generation(self):
+    #     print("Student Report as Follows: ")
+    #     print(self.rollno, self.name, self.get_marks())
+    #     grades(self.get_marks())
+    #     time.sleep(4)
+    #     print("Good Luck!!")
         
     def display(self):
         print(self.rollno, self.name)
@@ -74,26 +74,27 @@ s1.set_marks(98)
 s1.set_admission_date("23-08-2026")
 s1.display()
 print(s1.get_marks())
-grades(s1.get_marks())
+# grades(s1.get_marks())
 print()
 
 s5 = MeritStudent("Tanaya",105)
 s5.set_marks(90)
 s5.display()
-s5.grade()
+# s5.grade()
 
 
 s2 = student("Vansh", 101)
 s3 = student("Sonal", 102)
 s4 = student("Sanjana", 103)
 
-thread1 = threading.Thread(target=s1.report_generation())
-thread2 = threading.Thread(target=s2.report_generation())
+    
+# thread1 = threading.Thread(target=s1.report_generation())
+# thread2 = threading.Thread(target=s2.report_generation())
 
-thread1.start()
-thread2.start()
-thread1.join()
-thread2.join()
+# thread1.start()
+# thread2.start()
+# thread1.join()
+# thread2.join()
 
 
 
@@ -103,5 +104,40 @@ d1.add_student(s1)
 d1.add_student(s2)
 d1.add_student(s3)
 d1.add_student(s4)
+print(f"\nStudents in {d1.deptname} Department")
+d1.display_student()
+def read_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number.")
+
+d1 = department(input("Department name: "))
+count = read_int("How many students? ")
+
+for i in range(count):
+    print(f"\nStudent {i + 1}")
+
+    name = input("Name: ")
+    rollno = read_int("Roll number: ")
+
+    marks = read_int("Marks (0–100): ")
+    while not 0 <= marks <= 100:
+        print("Marks must be between 0 and 100.")
+        marks = read_int("Marks (0–100): ")
+
+    s = student(name, rollno)
+    s.set_marks(marks)
+
+    date_text = input("Admission date (DD-MM-YYYY, or press Enter to skip): ")
+    if date_text:
+        try:
+            s.set_admission_date(date_text)
+        except ValueError:
+            print("Invalid date. Use DD-MM-YYYY.")
+
+    d1.add_student(s)
+
 print(f"\nStudents in {d1.deptname} Department")
 d1.display_student()
