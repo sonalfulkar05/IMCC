@@ -39,3 +39,4 @@ for name, marks in students.items():
 
 print("Passed students:", passed_students)
 print("Unique subjects:", subjects)
+print(type(passed_students))
