@@ -1,0 +1,149 @@
+import threading
+import time
+from datetime import datetime
+from salary_utils import annual_salary
+
+
+class Employee:
+    total_employees = 0
+
+    def __init__(self, emp_id, name, department, salary):
+        self.emp_id = emp_id
+        self.name = name
+        self.department = department
+        self.__salary = 0
+        self.set_salary(salary)
+        self.date = datetime.now()
+
+        Employee.total_employees += 1
+        print("Employee added successfully!")
+
+    # Getter
+    def get_salary(self):
+        return self.__salary
+
+    # Setter
+    def set_salary(self, salary):
+        if not isinstance(salary, (int, float)):
+            raise TypeError("Salary must be numeric")
+
+        if salary < 0:
+            raise ValueError("Salary cannot be negative")
+
+        self.__salary = salary
+
+    # Display employee details
+    def display(self):
+        print("ID:", self.emp_id)
+        print("Name:", self.name)
+        print("Department:", self.department)
+        print("Basic Salary:", self.__salary)
+        print("Annual Salary:", annual_salary(self.__salary))
+        print("Date:", self.date.strftime("%d-%m-%Y"))
+        print("Time:", self.date.strftime("%H:%M:%S"))
+
+    # Class method
+    @classmethod
+    def display_total(cls):
+        print("Total Employees:", cls.total_employees)
+
+    # Operator overloading
+    def __add__(self, other):
+        return self.__salary + other.__salary
+
+    # File handling
+    def save_employee(self):
+        with open("employees.txt", "a") as f:
+            f.write(f"ID: {self.emp_id}\n")
+            f.write(f"Name: {self.name}\n")
+            f.write(f"Department: {self.department}\n")
+            f.write(f"Salary: {self.__salary}\n")
+            f.write(f"Date: {self.date}\n")
+            f.write("--------------------\n")
+
+
+# Inheritance
+class Manager(Employee):
+    def __init__(self, emp_id, name, department, salary, bonus):
+        super().__init__(emp_id, name, department, salary)
+        self.bonus = bonus
+
+    # Method overriding
+    def display(self):
+        super().display()
+        print("Bonus:", self.bonus)
+        print("Total Salary:", self.get_salary() + self.bonus)
+
+    def save_employee(self):
+        super().save_employee()
+
+        with open("employees.txt", "a") as f:
+            f.write(f"Bonus: {self.bonus}\n")
+            f.write(f"Total Salary: {self.get_salary() + self.bonus}\n")
+            f.write("--------------------\n")
+
+
+# Multithreading functions
+def generate_salary_report():
+    time.sleep(2)
+    print("Salary report generated")
+
+
+def generate_employee_report():
+    time.sleep(3)
+    print("Employee report generated")
+
+
+# Main program
+try:
+    e1 = Employee(101, "Rahul", "IT", 30000)
+    e2 = Manager(102, "Amit", "HR", 50000, 10000)
+
+    print("\nEmployee Details:")
+    e1.display()
+
+    print("\nManager Details:")
+    e2.display()
+
+    # Total employees
+    Employee.display_total()
+
+    # Average salary
+    avg = (e1 + e2) / Employee.total_employees
+    print("Average Salary:", avg)
+
+    # Save employee records
+    e1.save_employee()
+    e2.save_employee()
+
+    print("\nEmployee records saved successfully!")
+
+    # Read employee records
+    print("\nAll Employee Records:")
+
+    with open("employees.txt", "r") as f:
+        print(f.read())
+
+    # Multithreading
+    print("Generating reports...")
+
+    t1 = threading.Thread(target=generate_salary_report)
+    t2 = threading.Thread(target=generate_employee_report)
+
+    t1.start()
+    t2.start()
+
+    t1.join()
+    t2.join()
+
+except ValueError as e:
+    print("Value Error:", e)
+
+except TypeError as e:
+    print("Type Error:", e)
+
+except ZeroDivisionError:
+    print("Cannot calculate average salary of zero employees")
+
+finally:
+    print("Payroll processing completed")

@@ -1,0 +1,15 @@
+ID: 101
+Name: Rahul
+Department: IT
+Salary: 30000
+Date: 2026-11-30 23:47:43.267275
+--------------------
+ID: 102
+Name: Amit
+Department: HR
+Salary: 50000
+Date: 2026-11-30 23:47:43.267275
+--------------------
+Bonus: 10000
+Total Salary: 60000
+--------------------
