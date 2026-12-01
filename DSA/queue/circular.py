@@ -46,4 +46,14 @@ class circularqueue:
             curr=curr.next
             if curr==self.front:
                 break
-            
+  
+c1 = circularqueue()
+c1.enqueue(1)
+c1.enqueue(2)
+c1.enqueue(3)
+c1.enqueue(4)
+c1.enqueue(5)
+c1.display()   
+print()
+c1.dequeue()
+c1.display()       
