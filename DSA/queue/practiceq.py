@@ -40,14 +40,39 @@ class Queue:
 
         temp = self.front
 
-        while temp.next:
-            if newnode.priority < temp.next.priority:
-                break
-
+        while temp.next != None and temp.next.priority <= newnode.priority: 
             temp = temp.next
 
         newnode.next = temp.next
         temp.next = newnode
+
+    # def enqueue(self,val,prio):
+    #     newnode = node(val,prio)
+    #     if self.isempty():
+    #         self.front = newnode
+    #         return
+       
+    #     if self.front.priority > newnode.prio:
+    #         newnode.next = self.front
+    #         self.front  = newnode
+    #         return
+    #     else:
+    #         temp = self.front 
+    #         while temp.next:
+    #             if newnode.prio < temp.next.priority:
+    #                 break
+    #             temp = temp.next
+    #         newnode.next = temp.next
+    #         temp.next = newnode
+
+
+
+
+
+
+
+
+
 
     # 2. Display next patient
     def display_next(self):
