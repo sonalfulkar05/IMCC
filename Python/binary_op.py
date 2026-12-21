@@ -13,3 +13,10 @@ if not (a ^ b):
     print("Equal")  
 else:
     print("Not Equal")
+
+#if a number is power of 2 or not using binary operator
+n = 4
+if not (n & (n - 1)):
+    print("Power of 2")
+else:
+    print("Not Power of 2")
