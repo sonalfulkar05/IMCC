@@ -26,3 +26,21 @@ def merge_sort(arr):
 
 arr = [50, 20, 40, 10, 30]
 print(merge_sort(arr))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
