@@ -30,4 +30,4 @@ for i in range(n):
     arr.append(user)
 
 quick_sort(arr,0,len(arr)-1)
-print(arr)
+print("sorted array: ",arr)

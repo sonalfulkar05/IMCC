@@ -22,4 +22,4 @@ def merge(arr):
     result.extend(right[j:])
     return result
 arr = [28,17,44,5,10,81,11]
-print(merge(arr))
+print("Sorted array:",merge(arr))
